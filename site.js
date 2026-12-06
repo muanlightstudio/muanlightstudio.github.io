@@ -9,6 +9,9 @@
     document.querySelectorAll('[data-alt-th]').forEach(node => {
       node.alt = node.getAttribute(`data-alt-${lang}`);
     });
+    document.querySelectorAll('[data-aria-th]').forEach(node => {
+      node.setAttribute('aria-label', node.getAttribute(`data-aria-${lang}`));
+    });
     document.querySelectorAll('picture[data-shot]').forEach(picture => {
       const base = `${picture.dataset.prefix}img/${picture.dataset.shot}_${lang}`;
       const source = picture.querySelector('source');
@@ -29,4 +32,5 @@
   let saved;
   try { saved = localStorage.getItem('muanlight-language'); } catch { /* Thai is the default. */ }
   setLanguage(saved);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 })();
